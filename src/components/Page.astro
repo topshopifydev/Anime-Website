@@ -1,0 +1,399 @@
+---
+import Base from "../layouts/Base.astro";
+import { translations } from "../i18n/translations.js";
+import { LOCALES, LOCALE_NAMES, HREFLANG, DEFAULT_LOCALE, localePath } from "../i18n/config.js";
+
+export interface Props {
+  locale: string;
+}
+const { locale } = Astro.props;
+const t = translations[locale];
+const site = Astro.site;
+const canonical = new URL(localePath(locale), site).href;
+
+// Data handed to the client script (localized runtime strings)
+const scriptData = {
+  typed: t.typed,
+  greetings: t.greetings,
+  moodLines: Object.fromEntries(t.moods.map((m) => [String(m.exp), m.line])),
+  loadError: t.loadError,
+  konami: t.konami,
+};
+
+// JSON-LD structured data (localized)
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": site.href + "#website",
+      url: site.href,
+      name: "Haru — Live2D Anime",
+      description: t.description,
+      inLanguage: HREFLANG[locale],
+    },
+    {
+      "@type": "Person",
+      "@id": site.href + "#haru",
+      name: "Haru",
+      alternateName: "ハル",
+      gender: "Female",
+      description: t.description,
+      image: new URL("/og.png", site).href,
+      url: canonical,
+    },
+    {
+      "@type": "FAQPage",
+      "@id": canonical + "#faq",
+      inLanguage: HREFLANG[locale],
+      mainEntity: t.faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+  ],
+};
+---
+
+<Base locale={locale} title={t.title} description={t.description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
+
+  <div class="petals" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href={localePath(locale)} aria-label="Haru">
+      <span class="brand__mark" aria-hidden="true">桜</span>
+      <span class="brand__name">Haru<span>.live2d</span></span>
+    </a>
+    <nav aria-label={t.nav.language}>
+      <a class="navlink" href="#about">{t.nav.profile}</a>
+      <a class="navlink" href="#features">{t.nav.features}</a>
+      <a class="navlink" href="#faq">{t.nav.faq}</a>
+
+      <!-- Language switcher: real links → one crawlable URL per language, works without JS -->
+      <details class="langpick">
+        <summary aria-label={t.nav.language} title={t.nav.language}>
+          <span aria-hidden="true">🌐</span>
+          <span class="langpick__cur">{LOCALE_NAMES[locale]}</span>
+          <span class="langpick__chev" aria-hidden="true">▾</span>
+        </summary>
+        <ul>
+          {LOCALES.map((l) => (
+            <li>
+              <a
+                href={localePath(l)}
+                hreflang={HREFLANG[l]}
+                lang={HREFLANG[l]}
+                aria-current={l === locale ? "true" : undefined}
+                class={l === locale ? "is-current" : undefined}
+              >{LOCALE_NAMES[l]}</a>
+            </li>
+          ))}
+        </ul>
+      </details>
+
+      <button class="theme-toggle" id="themeToggle" aria-label="Theme" title="Theme">
+        <span class="theme-toggle__dot"></span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow">{t.eyebrow}</p>
+          <h1 class="hero__title" id="hero-title"><span class="grad">{t.name}</span></h1>
+          <p class="name-romaji">{t.nameSub}</p>
+          <p class="typed"><span id="typed"></span><span class="caret" aria-hidden="true">▍</span></p>
+          <p class="lede" set:html={t.lede} />
+          <div class="moods" role="group" aria-label={t.nav.profile}>
+            {t.moods.map((m) => (
+              <button class="mood__btn" data-exp={m.exp} data-motion={m.motion}>{m.label}</button>
+            ))}
+          </div>
+        </div>
+
+        <div class="charwrap">
+          <div class="char-orb" aria-hidden="true"></div>
+          <div class="live2d-frame" id="live2dFrame">
+            <canvas id="live2d" aria-label="Haru Live2D model" role="img"></canvas>
+            <div class="loader" id="loader">
+              <span class="loader__spin" aria-hidden="true"></span>
+              <span class="loader__txt">{t.loader}</span>
+            </div>
+          </div>
+          <div class="bubble" id="bubble"><span id="bubbleText">{t.greetings[0]}</span></div>
+        </div>
+      </div>
+      <a class="scroll-hint" href="#about">{t.scrollHint}</a>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about" aria-labelledby="about-h">
+      <div class="section__head">
+        <span class="kicker">{t.about.kicker}</span>
+        <h2 id="about-h">{t.about.h}</h2>
+        <p>{t.about.p}</p>
+      </div>
+      <div class="profile">
+        <div class="profile__card glass">
+          <h3>{t.profileTitle}</h3>
+          <dl class="specs">
+            {t.specs.map((s) => (<div><dt>{s.k}</dt><dd>{s.v}</dd></div>))}
+          </dl>
+        </div>
+        <div class="profile__bio glass">
+          <p class="lead">{t.bioLead}</p>
+          {t.bio.map((p) => (<p set:html={p} />))}
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section" id="features" aria-labelledby="features-h">
+      <div class="section__head">
+        <span class="kicker">{t.featuresHead.kicker}</span>
+        <h2 id="features-h">{t.featuresHead.h}</h2>
+        <p>{t.featuresHead.p}</p>
+      </div>
+      <div class="features">
+        {t.features.map((f) => (
+          <article class="feature glass">
+            <div class="ico" aria-hidden="true">{f.ico}</div>
+            <h3>{f.t}</h3>
+            <p>{f.d}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-h">
+      <div class="section__head">
+        <span class="kicker">{t.faqHead.kicker}</span>
+        <h2 id="faq-h">{t.faqHead.h}</h2>
+        <p>{t.faqHead.p}</p>
+      </div>
+      <div class="faq">
+        {t.faqs.map((f) => (
+          <details class="glass">
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <nav aria-label={t.nav.faq}>
+      <a href="#about">{t.nav.profile}</a>
+      <a href="#features">{t.nav.features}</a>
+      <a href="#faq">{t.nav.faq}</a>
+      <a href="https://github.com/guansss/pixi-live2d-display" target="_blank" rel="noopener">pixi-live2d-display</a>
+    </nav>
+    <p>
+      {t.footerCredit}
+      <a href="https://opensource.org/license/mit" target="_blank" rel="noopener">{t.footerLicense}</a>
+      · <span id="year"></span>
+    </p>
+  </footer>
+
+  <!-- Localized runtime strings for the client script -->
+  <script type="application/json" id="i18n-data" set:html={JSON.stringify(scriptData)} is:inline />
+
+  <!-- Client logic: theme, petals, typewriter, and the LAZY Live2D loader -->
+  <script>
+    const MODEL_URL = "/assets/live2d/haru/haru_greeter_t03.model3.json";
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+    // localized strings
+    let I18N = { typed: [], greetings: [], moodLines: {}, loadError: "😢", konami: "🌈" };
+    try { I18N = JSON.parse(document.getElementById("i18n-data").textContent); } catch (e) {}
+
+    const yr = $("#year");
+    if (yr) yr.textContent = String(new Date().getFullYear());
+
+    // theme toggle
+    const rootEl = document.documentElement;
+    $("#themeToggle")?.addEventListener("click", () => {
+      const next = rootEl.dataset.theme === "night" ? "sakura" : "night";
+      rootEl.dataset.theme = next;
+      try { localStorage.setItem("waifu-theme", next); } catch (e) {}
+    });
+
+    // petals
+    if (!reduceMotion) {
+      const wrap = $(".petals");
+      const COUNT = window.innerWidth < 640 ? 12 : 22;
+      for (let i = 0; i < COUNT; i++) {
+        const p = document.createElement("span");
+        p.className = "petal";
+        const size = 8 + Math.random() * 12;
+        p.style.left = Math.random() * 100 + "vw";
+        p.style.width = p.style.height = size + "px";
+        p.style.animationDuration = 7 + Math.random() * 9 + "s";
+        p.style.animationDelay = -Math.random() * 12 + "s";
+        p.style.opacity = String(0.4 + Math.random() * 0.5);
+        wrap?.appendChild(p);
+      }
+    }
+
+    // typewriter
+    (function typer() {
+      const el = $("#typed");
+      if (!el || !I18N.typed.length) return;
+      const lines = I18N.typed;
+      let li = 0, ci = 0, del = false;
+      (function tick() {
+        const line = lines[li];
+        el.textContent = line.slice(0, ci);
+        if (!del && ci < line.length) ci++;
+        else if (del && ci > 0) ci--;
+        else if (!del && ci === line.length) { del = true; return setTimeout(tick, 1400); }
+        else { del = false; li = (li + 1) % lines.length; }
+        setTimeout(tick, del ? 45 : 80);
+      })();
+    })();
+
+    // speech bubble
+    const bubble = $("#bubble");
+    const bubbleText = $("#bubbleText");
+    let bubbleTimer;
+    function say(msg, ms = 2800) {
+      if (!bubble || !bubbleText || !msg) return;
+      bubbleText.textContent = msg;
+      bubble.classList.add("show");
+      clearTimeout(bubbleTimer);
+      bubbleTimer = setTimeout(() => bubble.classList.remove("show"), ms);
+    }
+    const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+    // ---- LAZY Live2D loader ----
+    const frame = $("#live2dFrame");
+    const canvas = $("#live2d");
+    const loader = $("#loader");
+    let booted = false;
+
+    function loadScript(src) {
+      return new Promise((res, rej) => {
+        const s = document.createElement("script");
+        s.src = src; s.async = false;
+        s.onload = () => res(true);
+        s.onerror = () => rej(new Error("failed to load " + src));
+        document.head.appendChild(s);
+      });
+    }
+
+    async function boot() {
+      if (booted) return;
+      booted = true;
+      try {
+        await loadScript("/vendor/live2dcubismcore.min.js");
+        await loadScript("/vendor/pixi.min.js");
+        await loadScript("/vendor/live2d-display.cubism4.min.js");
+        await initModel();
+      } catch (err) {
+        console.error(err);
+        const txt = loader?.querySelector(".loader__txt");
+        if (txt) txt.textContent = I18N.loadError;
+      }
+    }
+
+    async function initModel() {
+      const PIXI = window.PIXI;
+      if (!PIXI || !PIXI.live2d) throw new Error("Live2D runtime missing");
+      const { Live2DModel } = PIXI.live2d;
+      if (PIXI.Ticker) Live2DModel.registerTicker(PIXI.Ticker);
+
+      const app = new PIXI.Application({
+        view: canvas,
+        resolution: Math.min(window.devicePixelRatio || 1, 2),
+        autoDensity: true,
+        antialias: true,
+        backgroundAlpha: 0,
+        resizeTo: frame,
+      });
+
+      const model = await Live2DModel.from(MODEL_URL, { autoInteract: false });
+      app.stage.addChild(model);
+      model.anchor.set(0.5, 0.5);
+
+      function fit() {
+        const w = app.screen.width, h = app.screen.height;
+        model.scale.set(1);
+        const bh = model.height || 1000;
+        model.scale.set((h * 0.98) / bh);
+        model.position.set(w / 2, h / 2 + h * 0.02);
+      }
+      fit();
+      new ResizeObserver(() => { app.resize(); fit(); }).observe(frame);
+
+      loader?.classList.add("hide");
+      frame?.classList.add("ready");
+
+      if (!reduceMotion) {
+        const focus = (x, y) => {
+          const r = canvas.getBoundingClientRect();
+          model.focus(x - r.left, y - r.top);
+        };
+        window.addEventListener("mousemove", (e) => focus(e.clientX, e.clientY));
+        window.addEventListener("touchmove", (e) => {
+          if (e.touches[0]) focus(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+      }
+
+      canvas.addEventListener("pointerdown", () => {
+        model.motion("Tap");
+        say(pick(I18N.greetings));
+      });
+
+      $$(".mood__btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          const exp = b.getAttribute("data-exp");
+          try { model.expression(parseInt(exp, 10)); } catch (e) {}
+          const mo = b.getAttribute("data-motion");
+          if (mo) model.motion(mo);
+          say(I18N.moodLines[exp] || "💗");
+        });
+      });
+
+      setTimeout(() => say(I18N.greetings[0]), 700);
+
+      const seq = ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];
+      let ki = 0;
+      document.addEventListener("keydown", (e) => {
+        ki = e.key === seq[ki] ? ki + 1 : 0;
+        if (ki === seq.length) {
+          ki = 0;
+          document.body.style.filter = "hue-rotate(180deg)";
+          try { model.expression(); } catch (e) {}
+          model.motion("Tap");
+          say(I18N.konami, 4000);
+          setTimeout(() => (document.body.style.filter = ""), 6000);
+        }
+      });
+    }
+
+    if (frame) {
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            io.disconnect();
+            const start = () => boot();
+            "requestIdleCallback" in window
+              ? requestIdleCallback(start, { timeout: 1500 })
+              : setTimeout(start, 200);
+          }
+        }
+      }, { rootMargin: "200px" });
+      io.observe(frame);
+    }
+  </script>
+</Base>

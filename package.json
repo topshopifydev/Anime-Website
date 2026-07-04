@@ -1,0 +1,38 @@
+{
+  "name": "wife-2d-anime",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "High-SEO, high-performance, multi-language single-page site featuring a real Live2D Cubism anime character (ハル / Haru), built with Astro.",
+  "author": "Sid Lukkassen (https://github.com/topshopifydev)",
+  "license": "MIT",
+  "homepage": "https://github.com/topshopifydev/wife-2d-anime#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/topshopifydev/wife-2d-anime.git"
+  },
+  "bugs": {
+    "url": "https://github.com/topshopifydev/wife-2d-anime/issues"
+  },
+  "keywords": [
+    "live2d",
+    "cubism",
+    "anime",
+    "waifu",
+    "astro",
+    "pixijs",
+    "seo",
+    "i18n",
+    "vtuber",
+    "interactive"
+  ],
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^5.0.0",
+    "@astrojs/sitemap": "^3.2.0"
+  }
+}

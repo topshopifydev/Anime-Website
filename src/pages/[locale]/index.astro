@@ -1,0 +1,15 @@
+---
+import Page from "../../components/Page.astro";
+import { LOCALES, DEFAULT_LOCALE } from "../../i18n/config.js";
+
+export function getStaticPaths() {
+  // Generate a static page for every non-default locale: /en/, /es/, /de/ …
+  return LOCALES.filter((l) => l !== DEFAULT_LOCALE).map((locale) => ({
+    params: { locale },
+    props: { locale },
+  }));
+}
+
+const { locale } = Astro.props;
+---
+<Page locale={locale} />

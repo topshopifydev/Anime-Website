@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff5fa"/>
+      <stop offset="1" stop-color="#ffe0ee"/>
+    </linearGradient>
+    <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff6fa5"/>
+      <stop offset="0.5" stop-color="#b98cff"/>
+      <stop offset="1" stop-color="#7ec8ff"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ff9ec4" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#ff9ec4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="880" cy="300" r="360" fill="url(#glow)"/>
+
+  <!-- sakura petals scattered -->
+  <g fill="#ff8fb8" opacity="0.6">
+    <g transform="translate(150,120) scale(1.1)">
+      <ellipse cx="0" cy="-10" rx="7" ry="12"/>
+      <ellipse cx="10" cy="-3" rx="7" ry="12" transform="rotate(72)"/>
+      <ellipse cx="6" cy="8" rx="7" ry="12" transform="rotate(144)"/>
+      <ellipse cx="-6" cy="8" rx="7" ry="12" transform="rotate(216)"/>
+      <ellipse cx="-10" cy="-3" rx="7" ry="12" transform="rotate(288)"/>
+    </g>
+  </g>
+  <g fill="#ffc4dc" opacity="0.7">
+    <g transform="translate(1050,520) scale(1.4)">
+      <ellipse cx="0" cy="-10" rx="7" ry="12"/>
+      <ellipse cx="10" cy="-3" rx="7" ry="12" transform="rotate(72)"/>
+      <ellipse cx="6" cy="8" rx="7" ry="12" transform="rotate(144)"/>
+      <ellipse cx="-6" cy="8" rx="7" ry="12" transform="rotate(216)"/>
+      <ellipse cx="-10" cy="-3" rx="7" ry="12" transform="rotate(288)"/>
+    </g>
+  </g>
+
+  <!-- big flower emblem -->
+  <g transform="translate(920,300) scale(4.2)">
+    <circle r="4" fill="#ffd93d"/>
+    <g fill="#ff5c8a">
+      <ellipse cx="0" cy="-9" rx="5" ry="8"/>
+      <ellipse cx="9" cy="-3" rx="5" ry="8" transform="rotate(72)"/>
+      <ellipse cx="6" cy="7" rx="5" ry="8" transform="rotate(144)"/>
+      <ellipse cx="-6" cy="7" rx="5" ry="8" transform="rotate(216)"/>
+      <ellipse cx="-9" cy="-3" rx="5" ry="8" transform="rotate(288)"/>
+    </g>
+  </g>
+
+  <!-- text -->
+  <text x="90" y="250" font-family="Segoe UI, Hiragino Sans, Meiryo, sans-serif" font-size="150" font-weight="800" fill="url(#grad)">ハル</text>
+  <text x="96" y="315" font-family="Segoe UI, sans-serif" font-size="30" font-weight="700" letter-spacing="6" fill="#e8477f">HARU · LIVE2D ANIME MODEL</text>
+  <text x="96" y="405" font-family="Hiragino Sans, Meiryo, sans-serif" font-size="40" font-weight="700" fill="#3a2836">あなたの Live2D アニメの奥さん</text>
+  <text x="96" y="470" font-family="Hiragino Sans, Meiryo, sans-serif" font-size="27" fill="#7c6472">カーソルを追いかけ、まばたきし、表情が変わる</text>
+  <text x="96" y="510" font-family="Hiragino Sans, Meiryo, sans-serif" font-size="27" fill="#7c6472">高速・高SEO のインタラクティブ1ページサイト</text>
+
+  <g transform="translate(96,548)">
+    <rect width="220" height="44" rx="22" fill="url(#grad)"/>
+    <text x="110" y="30" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="22" font-weight="800" fill="#fff">Built with Astro ⚡</text>
+  </g>
+</svg>

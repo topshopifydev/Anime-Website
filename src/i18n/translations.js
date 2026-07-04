@@ -1,0 +1,486 @@
+// All UI strings per locale. One source of truth for content + client scripts.
+// Each locale shares the same shape (see `ja` for the canonical structure).
+
+const FEATURE_ICONS = ["👀", "😌", "⚡", "🌗", "🌸", "📱"];
+const MOOD_META = [
+  { exp: 0, motion: "Tap" },
+  { exp: 3, motion: "Tap" },
+  { exp: 5, motion: "Idle" },
+  { exp: 2, motion: "Tap" },
+  { exp: 1, motion: "Tap" },
+];
+
+// helper to attach exp/motion metadata to a locale's mood text
+const moods = (arr) => arr.map((m, i) => ({ ...MOOD_META[i], ...m }));
+const features = (arr) => arr.map((f, i) => ({ ico: FEATURE_ICONS[i], ...f }));
+
+export const translations = {
+  /* ============================ 日本語 ============================ */
+  ja: {
+    title: "ハル｜Live2D アニメの奥さん — インタラクティブ2Dキャラクター",
+    description:
+      "本物の Live2D Cubism モデルで動くアニメの奥さん「ハル」。カーソルを追いかけ、まばたきし、表情が変わる、高速・高SEOのインタラクティブ1ページサイト。Astro 製・軽量設計。",
+    nav: { profile: "プロフィール", features: "特徴", faq: "FAQ", language: "言語" },
+    eyebrow: "✦ あなたの Live2D アニメの奥さん",
+    name: "ハル",
+    nameSub: "Haru · Live2D Cubism Model",
+    typed: [
+      "本物の Live2D モデルだよ 🌸",
+      "カーソルを目で追いかけるね 👀",
+      "まばたきも呼吸もするよ 💗",
+      "クリックしてみて〜 ✨",
+    ],
+    lede:
+      "本物の <strong>Live2D Cubism</strong> モデルだよ。カーソルを追いかけて、まばたきして、呼吸して、表情も変わるの。💗 クリックでモーション、下のボタンで気分を変えてね〜",
+    moods: moods([
+      { label: "😊 うれしい", line: "やった！来てくれてうれしいな〜 😊" },
+      { label: "😳 照れる", line: "えっ…そんなに見ないでよ… 😳" },
+      { label: "😴 ねむい", line: "んん…あと五分だけ… 😴" },
+      { label: "✨ わくわく", line: "今日は何か楽しいことしよう！！ ✨🚀" },
+      { label: "💗 だいすき", line: "ずっとずっと、だいすきだよ〜 💗" },
+    ]),
+    scrollHint: "⌄ もっと知る",
+    loader: "ハルを呼んでいます…",
+    loadError: "モデルを読み込めませんでした 😢",
+    greetings: [
+      "おかえりなさい〜 ♡", "会いたかったよ！ 💗", "ふふっ、くすぐったい！ 😳",
+      "きっとできるよ！ 💪", "一緒に過ごそうね〜 ✨", "ごはん食べた？ 🍙",
+    ],
+    about: { kicker: "01 — Profile", h: "ハルについて", p: "Live2D で命を吹き込まれた、あなたのための2Dキャラクター。" },
+    profileTitle: "キャラクター設定",
+    specs: [
+      { k: "名前", v: "ハル (Haru)" },
+      { k: "モデル", v: "Live2D Cubism 4" },
+      { k: "性格", v: "やさしい・元気 ☺" },
+      { k: "好きなもの", v: "抹茶、夜更かし、あなた" },
+      { k: "表情", v: "8種類" },
+      { k: "モーション", v: "アイドル・タップ" },
+    ],
+    bioLead: "「おかえりなさい。今日もおつかれさま。」",
+    bio: [
+      "ハルは <strong>Live2D Cubism 4</strong> の実モデルとして描かれた、インタラクティブなアニメキャラクターです。静的な画像ではなく、リアルタイムに動くリグ（moc3）で、あなたのカーソルを目で追い、自然にまばたきし、髪が物理で揺れます。",
+      "このページはオープンソースのテンプレートです。フォークして名前やセリフを変え、好きな Live2D モデルに差し替えれば、あなただけの「2Dの奥さん」サイトが完成します。",
+    ],
+    featuresHead: { kicker: "02 — Features", h: "特徴", p: "高速・高SEO・かわいいを両立した設計。" },
+    features: features([
+      { t: "カーソルを追いかける", d: "頭・目・体がポインターを自然にトラッキング。まるで見つめられているみたい。" },
+      { t: "まばたき・呼吸・髪の物理", d: "Live2D モデルに組み込まれた自動アニメーションで、いつでも生きているよう。" },
+      { t: "高速・高SEO", d: "Astro が静的HTMLをプリレンダリング。重いWebGLランタイムは表示領域に入ってから遅延読み込み。" },
+      { t: "ライト / ダークテーマ", d: "「さくら」と「夜」を切り替え。設定は保存されます。" },
+      { t: "7言語対応", d: "日本語・英語・スペイン語・ドイツ語・トルコ語・ポルトガル語・中国語に対応。" },
+      { t: "レスポンシブ & アクセシブル", d: "スマホからワイド画面まで対応。prefers-reduced-motion も尊重。" },
+    ]),
+    faqHead: { kicker: "03 — FAQ", h: "よくある質問", p: "Live2D・パフォーマンス・ライセンスについて。" },
+    faqs: [
+      { q: "ハルは本物の Live2D モデルですか？", a: "はい。Live2D Cubism 4 の実モデル（moc3・テクスチャ・モーション・表情）を pixi-live2d-display と PixiJS で描画しています。CSSの模造ではなく、本物のリグです。" },
+      { q: "なぜ高速で SEO に強いのですか？", a: "ページ本体は Astro で静的HTMLとしてプリレンダリングされ、意味のあるテキスト・メタデータ・構造化データを含みます。重いLive2Dランタイムはキャンバスが表示領域に入ってから遅延読み込みするため、初期表示が速く Core Web Vitals に優しい設計です。" },
+      { q: "別のキャラクターに差し替えできますか？", a: "できます。任意の Cubism 2/4 モデルを public/assets/live2d/ に置き、スクリプト内の MODEL_URL をそのモデルの .model3.json に向けるだけです。" },
+      { q: "無料で使えますか？ライセンスは？", a: "サイトのコードは MIT ライセンスです。サンプルモデル「Haru」は Live2D Inc. の無償提供素材で、Live2D の利用条件に従います。商用利用前に必ず規約をご確認ください。" },
+    ],
+    footerCredit: 'Made with 💗 · Live2D モデル「Haru」© Live2D Inc.（無償提供素材）· コードは',
+    footerLicense: "MIT",
+    konami: "ひみつを見つけたね！ 💕 レインボーモード！",
+  },
+
+  /* ============================ English ============================ */
+  en: {
+    title: "Haru — Your Live2D Anime Wife · Interactive 2D Character",
+    description:
+      "Meet Haru, an anime wife powered by a real Live2D Cubism model. She follows your cursor, blinks, breathes and changes expression. A fast, SEO-friendly one-page site built with Astro.",
+    nav: { profile: "Profile", features: "Features", faq: "FAQ", language: "Language" },
+    eyebrow: "✦ Your Live2D anime wife",
+    name: "Haru",
+    nameSub: "Haru · Live2D Cubism Model",
+    typed: [
+      "a real Live2D model 🌸",
+      "I follow your cursor 👀",
+      "I blink and breathe 💗",
+      "click me~ ✨",
+    ],
+    lede:
+      "I'm a real <strong>Live2D Cubism</strong> model. I follow your cursor, blink, breathe and change expression. 💗 Click me for a motion, or use the buttons below to change my mood~",
+    moods: moods([
+      { label: "😊 Happy", line: "Yay! I'm so happy you're here~ 😊" },
+      { label: "😳 Shy", line: "E-eh?! Don't look at me like that… 😳" },
+      { label: "😴 Sleepy", line: "Mm… five more minutes… 😴" },
+      { label: "✨ Excited", line: "Let's do something fun today!! ✨🚀" },
+      { label: "💗 Love", line: "I love you, always and forever~ 💗" },
+    ]),
+    scrollHint: "⌄ Learn more",
+    loader: "Calling Haru…",
+    loadError: "Couldn't load the model 😢",
+    greetings: [
+      "Welcome home~ ♡", "I missed you! 💗", "Hehe, that tickles! 😳",
+      "You can do it! 💪", "Let's spend time together~ ✨", "Did you eat today? 🍙",
+    ],
+    about: { kicker: "01 — Profile", h: "About Haru", p: "A 2D character brought to life with Live2D, just for you." },
+    profileTitle: "Character sheet",
+    specs: [
+      { k: "Name", v: "Haru" },
+      { k: "Model", v: "Live2D Cubism 4" },
+      { k: "Personality", v: "Kind & cheerful ☺" },
+      { k: "Likes", v: "Matcha, late nights, you" },
+      { k: "Expressions", v: "8 total" },
+      { k: "Motions", v: "Idle & Tap" },
+    ],
+    bioLead: "“Welcome home. Good work today, too.”",
+    bio: [
+      "Haru is an interactive anime character drawn as a real <strong>Live2D Cubism 4</strong> model. Not a static image — a real-time rig (moc3) that follows your cursor, blinks naturally, and whose hair sways with physics.",
+      "This page is an open-source template. Fork it, change the name and lines, swap in any Live2D model, and you've got your very own “2D wife” site.",
+    ],
+    featuresHead: { kicker: "02 — Features", h: "Features", p: "Fast, SEO-friendly and cute — all at once." },
+    features: features([
+      { t: "Follows your cursor", d: "Head, eyes and body track the pointer naturally — like she's really looking at you." },
+      { t: "Blink, breathe, hair physics", d: "Automatic animations built into the Live2D model keep her alive at all times." },
+      { t: "Fast & SEO-friendly", d: "Astro prerenders static HTML; the heavy WebGL runtime is lazy-loaded once the canvas enters view." },
+      { t: "Light / dark theme", d: "Switch between “Sakura” and “Night”. Your choice is saved." },
+      { t: "7 languages", d: "Japanese, English, Spanish, German, Turkish, Portuguese and Chinese." },
+      { t: "Responsive & accessible", d: "From phone to ultrawide, and prefers-reduced-motion is respected." },
+    ]),
+    faqHead: { kicker: "03 — FAQ", h: "Frequently asked questions", p: "About Live2D, performance and licensing." },
+    faqs: [
+      { q: "Is Haru a real Live2D model?", a: "Yes. She's a real Live2D Cubism 4 model (moc3, textures, motions, expressions) rendered with pixi-live2d-display and PixiJS — a genuine rig, not a CSS imitation." },
+      { q: "Why is it fast and SEO-friendly?", a: "The page is prerendered to static HTML by Astro with real text, metadata and structured data. The heavy Live2D runtime is lazy-loaded only when the canvas scrolls into view, so first paint is fast and Core Web Vitals stay healthy." },
+      { q: "Can I swap in another character?", a: "Yes. Drop any Cubism 2/4 model into public/assets/live2d/ and point MODEL_URL in the script at its .model3.json." },
+      { q: "Is it free? What's the license?", a: "The site code is MIT. The sample model “Haru” is free material from Live2D Inc. and follows Live2D's terms — review them before any commercial use." },
+    ],
+    footerCredit: 'Made with 💗 · Live2D model “Haru” © Live2D Inc. (free material) · code is',
+    footerLicense: "MIT",
+    konami: "You found the secret! 💕 Rainbow mode!",
+  },
+
+  /* ============================ Español ============================ */
+  es: {
+    title: "Haru — Tu esposa anime Live2D · Personaje 2D interactivo",
+    description:
+      "Conoce a Haru, una esposa anime con un modelo Live2D Cubism real. Sigue tu cursor, parpadea, respira y cambia de expresión. Un sitio de una página rápido y optimizado para SEO, hecho con Astro.",
+    nav: { profile: "Perfil", features: "Características", faq: "Preguntas", language: "Idioma" },
+    eyebrow: "✦ Tu esposa anime Live2D",
+    name: "Haru",
+    nameSub: "Haru · Modelo Live2D Cubism",
+    typed: [
+      "un modelo Live2D real 🌸",
+      "sigo tu cursor 👀",
+      "parpadeo y respiro 💗",
+      "¡tócame~! ✨",
+    ],
+    lede:
+      "Soy un modelo <strong>Live2D Cubism</strong> real. Sigo tu cursor, parpadeo, respiro y cambio de expresión. 💗 Haz clic para una animación, o usa los botones para cambiar mi ánimo~",
+    moods: moods([
+      { label: "😊 Feliz", line: "¡Yay! ¡Qué feliz de que estés aquí~! 😊" },
+      { label: "😳 Tímida", line: "¿¡E-eh!? No me mires así… 😳" },
+      { label: "😴 Con sueño", line: "Mmm… cinco minutos más… 😴" },
+      { label: "✨ Emocionada", line: "¡¡Hagamos algo divertido hoy!! ✨🚀" },
+      { label: "💗 Amor", line: "Te quiero, por siempre y para siempre~ 💗" },
+    ]),
+    scrollHint: "⌄ Saber más",
+    loader: "Llamando a Haru…",
+    loadError: "No se pudo cargar el modelo 😢",
+    greetings: [
+      "¡Bienvenido a casa~ ♡", "¡Te extrañé! 💗", "¡Jeje, eso me hace cosquillas! 😳",
+      "¡Tú puedes! 💪", "Pasemos tiempo juntos~ ✨", "¿Ya comiste hoy? 🍙",
+    ],
+    about: { kicker: "01 — Perfil", h: "Sobre Haru", p: "Un personaje 2D con vida gracias a Live2D, solo para ti." },
+    profileTitle: "Ficha del personaje",
+    specs: [
+      { k: "Nombre", v: "Haru" },
+      { k: "Modelo", v: "Live2D Cubism 4" },
+      { k: "Personalidad", v: "Amable y alegre ☺" },
+      { k: "Le gusta", v: "Matcha, trasnochar, tú" },
+      { k: "Expresiones", v: "8 en total" },
+      { k: "Animaciones", v: "Idle y toque" },
+    ],
+    bioLead: "«Bienvenido a casa. Buen trabajo hoy también.»",
+    bio: [
+      "Haru es un personaje anime interactivo dibujado como un modelo <strong>Live2D Cubism 4</strong> real. No es una imagen estática: es un rig en tiempo real (moc3) que sigue tu cursor, parpadea con naturalidad y cuyo cabello se mueve con física.",
+      "Esta página es una plantilla de código abierto. Bifúrcala, cambia el nombre y las frases, sustituye el modelo Live2D por el que quieras y tendrás tu propio sitio de «esposa 2D».",
+    ],
+    featuresHead: { kicker: "02 — Características", h: "Características", p: "Rápida, optimizada para SEO y adorable, todo a la vez." },
+    features: features([
+      { t: "Sigue tu cursor", d: "Cabeza, ojos y cuerpo siguen el puntero con naturalidad, como si te mirara de verdad." },
+      { t: "Parpadeo, respiración, física", d: "Animaciones automáticas integradas en el modelo Live2D la mantienen viva en todo momento." },
+      { t: "Rápida y con buen SEO", d: "Astro prerenderiza HTML estático; el pesado motor WebGL se carga solo cuando el lienzo entra en pantalla." },
+      { t: "Tema claro / oscuro", d: "Cambia entre «Sakura» y «Noche». Tu elección se guarda." },
+      { t: "7 idiomas", d: "Japonés, inglés, español, alemán, turco, portugués y chino." },
+      { t: "Responsiva y accesible", d: "Del móvil a pantallas anchas, y respeta prefers-reduced-motion." },
+    ]),
+    faqHead: { kicker: "03 — FAQ", h: "Preguntas frecuentes", p: "Sobre Live2D, rendimiento y licencias." },
+    faqs: [
+      { q: "¿Haru es un modelo Live2D real?", a: "Sí. Es un modelo Live2D Cubism 4 real (moc3, texturas, animaciones, expresiones) renderizado con pixi-live2d-display y PixiJS: un rig auténtico, no una imitación con CSS." },
+      { q: "¿Por qué es rápida y buena para SEO?", a: "La página se prerenderiza a HTML estático con Astro, con texto real, metadatos y datos estructurados. El pesado motor Live2D se carga de forma diferida solo cuando el lienzo aparece, así el primer render es rápido y las Core Web Vitals se mantienen sanas." },
+      { q: "¿Puedo cambiar de personaje?", a: "Sí. Coloca cualquier modelo Cubism 2/4 en public/assets/live2d/ y apunta MODEL_URL en el script a su .model3.json." },
+      { q: "¿Es gratis? ¿Qué licencia tiene?", a: "El código del sitio es MIT. El modelo de muestra «Haru» es material gratuito de Live2D Inc. y sigue los términos de Live2D; revísalos antes de un uso comercial." },
+    ],
+    footerCredit: 'Hecho con 💗 · Modelo Live2D «Haru» © Live2D Inc. (material gratuito) · el código es',
+    footerLicense: "MIT",
+    konami: "¡Encontraste el secreto! 💕 ¡Modo arcoíris!",
+  },
+
+  /* ============================ Deutsch ============================ */
+  de: {
+    title: "Haru — Deine Live2D-Anime-Waifu · Interaktiver 2D-Charakter",
+    description:
+      "Lerne Haru kennen, eine Anime-Waifu mit echtem Live2D-Cubism-Modell. Sie folgt deinem Cursor, blinzelt, atmet und wechselt die Mimik. Eine schnelle, SEO-freundliche One-Page-Site mit Astro.",
+    nav: { profile: "Profil", features: "Funktionen", faq: "FAQ", language: "Sprache" },
+    eyebrow: "✦ Deine Live2D-Anime-Waifu",
+    name: "Haru",
+    nameSub: "Haru · Live2D-Cubism-Modell",
+    typed: [
+      "ein echtes Live2D-Modell 🌸",
+      "ich folge deinem Cursor 👀",
+      "ich blinzle und atme 💗",
+      "klick mich~ ✨",
+    ],
+    lede:
+      "Ich bin ein echtes <strong>Live2D-Cubism</strong>-Modell. Ich folge deinem Cursor, blinzle, atme und wechsle die Mimik. 💗 Klick mich für eine Bewegung oder ändere unten meine Stimmung~",
+    moods: moods([
+      { label: "😊 Fröhlich", line: "Juhu! Schön, dass du da bist~ 😊" },
+      { label: "😳 Schüchtern", line: "W-was?! Sieh mich nicht so an… 😳" },
+      { label: "😴 Müde", line: "Mmh… nur noch fünf Minuten… 😴" },
+      { label: "✨ Aufgeregt", line: "Lass uns heute etwas Schönes machen!! ✨🚀" },
+      { label: "💗 Liebe", line: "Ich liebe dich, für immer und ewig~ 💗" },
+    ]),
+    scrollHint: "⌄ Mehr erfahren",
+    loader: "Rufe Haru…",
+    loadError: "Modell konnte nicht geladen werden 😢",
+    greetings: [
+      "Willkommen zu Hause~ ♡", "Ich hab dich vermisst! 💗", "Hihi, das kitzelt! 😳",
+      "Du schaffst das! 💪", "Verbringen wir Zeit zusammen~ ✨", "Hast du heute gegessen? 🍙",
+    ],
+    about: { kicker: "01 — Profil", h: "Über Haru", p: "Ein 2D-Charakter, mit Live2D zum Leben erweckt – nur für dich." },
+    profileTitle: "Charakterbogen",
+    specs: [
+      { k: "Name", v: "Haru" },
+      { k: "Modell", v: "Live2D Cubism 4" },
+      { k: "Persönlichkeit", v: "Lieb & fröhlich ☺" },
+      { k: "Mag", v: "Matcha, lange Nächte, dich" },
+      { k: "Mimiken", v: "8 insgesamt" },
+      { k: "Bewegungen", v: "Idle & Tap" },
+    ],
+    bioLead: "„Willkommen zu Hause. Auch heute gute Arbeit.“",
+    bio: [
+      "Haru ist ein interaktiver Anime-Charakter, gezeichnet als echtes <strong>Live2D-Cubism-4</strong>-Modell. Kein statisches Bild, sondern ein Echtzeit-Rig (moc3), das deinem Cursor folgt, natürlich blinzelt und dessen Haar sich mit Physik bewegt.",
+      "Diese Seite ist eine Open-Source-Vorlage. Forke sie, ändere Name und Sätze, tausche das Live2D-Modell aus – und du hast deine eigene „2D-Waifu“-Seite.",
+    ],
+    featuresHead: { kicker: "02 — Funktionen", h: "Funktionen", p: "Schnell, SEO-freundlich und niedlich – alles zugleich." },
+    features: features([
+      { t: "Folgt deinem Cursor", d: "Kopf, Augen und Körper verfolgen den Zeiger natürlich – als würde sie dich wirklich ansehen." },
+      { t: "Blinzeln, Atmen, Haarphysik", d: "Automatische Animationen im Live2D-Modell halten sie jederzeit lebendig." },
+      { t: "Schnell & SEO-freundlich", d: "Astro prerendert statisches HTML; die schwere WebGL-Runtime lädt erst, wenn der Canvas sichtbar wird." },
+      { t: "Heller / dunkler Modus", d: "Wechsle zwischen „Sakura“ und „Nacht“. Deine Wahl wird gespeichert." },
+      { t: "7 Sprachen", d: "Japanisch, Englisch, Spanisch, Deutsch, Türkisch, Portugiesisch und Chinesisch." },
+      { t: "Responsiv & barrierefrei", d: "Vom Handy bis zum Ultrawide, und prefers-reduced-motion wird respektiert." },
+    ]),
+    faqHead: { kicker: "03 — FAQ", h: "Häufige Fragen", p: "Zu Live2D, Performance und Lizenz." },
+    faqs: [
+      { q: "Ist Haru ein echtes Live2D-Modell?", a: "Ja. Sie ist ein echtes Live2D-Cubism-4-Modell (moc3, Texturen, Bewegungen, Mimiken), gerendert mit pixi-live2d-display und PixiJS – ein echtes Rig, keine CSS-Nachahmung." },
+      { q: "Warum ist es schnell und SEO-freundlich?", a: "Die Seite wird von Astro zu statischem HTML mit echtem Text, Metadaten und strukturierten Daten prerendert. Die schwere Live2D-Runtime lädt erst, wenn der Canvas in Sicht kommt – so ist der erste Render schnell und die Core Web Vitals bleiben gesund." },
+      { q: "Kann ich einen anderen Charakter einsetzen?", a: "Ja. Lege ein beliebiges Cubism-2/4-Modell in public/assets/live2d/ und richte MODEL_URL im Skript auf dessen .model3.json." },
+      { q: "Ist es kostenlos? Welche Lizenz?", a: "Der Seitencode ist MIT. Das Beispielmodell „Haru“ ist kostenloses Material von Live2D Inc. und folgt den Live2D-Bedingungen – prüfe sie vor kommerzieller Nutzung." },
+    ],
+    footerCredit: 'Mit 💗 erstellt · Live2D-Modell „Haru“ © Live2D Inc. (kostenloses Material) · der Code ist',
+    footerLicense: "MIT",
+    konami: "Du hast das Geheimnis gefunden! 💕 Regenbogen-Modus!",
+  },
+
+  /* ============================ Türkçe ============================ */
+  tr: {
+    title: "Haru — Live2D Anime Eşin · Etkileşimli 2D Karakter",
+    description:
+      "Gerçek bir Live2D Cubism modeliyle çalışan anime eş Haru ile tanış. İmlecini takip eder, göz kırpar, nefes alır ve ifade değiştirir. Astro ile yapılmış hızlı, SEO dostu tek sayfa site.",
+    nav: { profile: "Profil", features: "Özellikler", faq: "SSS", language: "Dil" },
+    eyebrow: "✦ Live2D anime eşin",
+    name: "Haru",
+    nameSub: "Haru · Live2D Cubism Modeli",
+    typed: [
+      "gerçek bir Live2D modeliyim 🌸",
+      "imlecini takip ederim 👀",
+      "göz kırpar, nefes alırım 💗",
+      "bana tıkla~ ✨",
+    ],
+    lede:
+      "Gerçek bir <strong>Live2D Cubism</strong> modeliyim. İmlecini takip eder, göz kırpar, nefes alır ve ifade değiştiririm. 💗 Hareket için tıkla ya da aşağıdaki düğmelerle modumu değiştir~",
+    moods: moods([
+      { label: "😊 Mutlu", line: "Yaşasın! Geldiğine çok sevindim~ 😊" },
+      { label: "😳 Utangaç", line: "E-eh?! Bana öyle bakma… 😳" },
+      { label: "😴 Uykulu", line: "Mmm… beş dakika daha… 😴" },
+      { label: "✨ Heyecanlı", line: "Bugün eğlenceli bir şey yapalım!! ✨🚀" },
+      { label: "💗 Aşk", line: "Seni sonsuza dek seviyorum~ 💗" },
+    ]),
+    scrollHint: "⌄ Daha fazla",
+    loader: "Haru çağrılıyor…",
+    loadError: "Model yüklenemedi 😢",
+    greetings: [
+      "Eve hoş geldin~ ♡", "Seni özledim! 💗", "Hihi, gıdıklanıyorum! 😳",
+      "Başarabilirsin! 💪", "Birlikte vakit geçirelim~ ✨", "Bugün yemek yedin mi? 🍙",
+    ],
+    about: { kicker: "01 — Profil", h: "Haru hakkında", p: "Live2D ile hayat bulan, sana özel bir 2D karakter." },
+    profileTitle: "Karakter kartı",
+    specs: [
+      { k: "İsim", v: "Haru" },
+      { k: "Model", v: "Live2D Cubism 4" },
+      { k: "Kişilik", v: "Nazik ve neşeli ☺" },
+      { k: "Sevdikleri", v: "Matcha, geç saatler, sen" },
+      { k: "İfadeler", v: "Toplam 8" },
+      { k: "Hareketler", v: "Idle ve Tap" },
+    ],
+    bioLead: "«Eve hoş geldin. Bugün de iyi iş çıkardın.»",
+    bio: [
+      "Haru, gerçek bir <strong>Live2D Cubism 4</strong> modeli olarak çizilmiş etkileşimli bir anime karakteridir. Statik bir görsel değil; imlecini takip eden, doğal göz kırpan ve saçı fizikle sallanan gerçek zamanlı bir rig (moc3).",
+      "Bu sayfa açık kaynak bir şablondur. Çatalla, ismi ve replikleri değiştir, istediğin Live2D modelini koy ve kendi «2D eşin» sitesine sahip ol.",
+    ],
+    featuresHead: { kicker: "02 — Özellikler", h: "Özellikler", p: "Hızlı, SEO dostu ve sevimli — hepsi bir arada." },
+    features: features([
+      { t: "İmlecini takip eder", d: "Baş, gözler ve gövde imleci doğal biçimde takip eder — sanki gerçekten sana bakıyormuş gibi." },
+      { t: "Göz kırpma, nefes, saç fiziği", d: "Live2D modeline gömülü otomatik animasyonlar onu her an canlı tutar." },
+      { t: "Hızlı ve SEO dostu", d: "Astro statik HTML üretir; ağır WebGL çalışma zamanı yalnızca tuval görünüme girince yüklenir." },
+      { t: "Açık / koyu tema", d: "«Sakura» ve «Gece» arasında geçiş yap. Seçimin kaydedilir." },
+      { t: "7 dil", d: "Japonca, İngilizce, İspanyolca, Almanca, Türkçe, Portekizce ve Çince." },
+      { t: "Duyarlı ve erişilebilir", d: "Telefondan ultra geniş ekrana kadar, prefers-reduced-motion desteklenir." },
+    ]),
+    faqHead: { kicker: "03 — SSS", h: "Sık sorulan sorular", p: "Live2D, performans ve lisans hakkında." },
+    faqs: [
+      { q: "Haru gerçek bir Live2D modeli mi?", a: "Evet. pixi-live2d-display ve PixiJS ile işlenen gerçek bir Live2D Cubism 4 modelidir (moc3, dokular, hareketler, ifadeler) — CSS taklidi değil, gerçek bir rig." },
+      { q: "Neden hızlı ve SEO dostu?", a: "Sayfa Astro ile gerçek metin, meta veri ve yapılandırılmış veri içeren statik HTML olarak üretilir. Ağır Live2D çalışma zamanı yalnızca tuval göründüğünde yüklenir; böylece ilk boyama hızlıdır ve Core Web Vitals sağlıklı kalır." },
+      { q: "Başka bir karaktere geçebilir miyim?", a: "Evet. Herhangi bir Cubism 2/4 modelini public/assets/live2d/ içine koy ve betikteki MODEL_URL'i onun .model3.json dosyasına yönlendir." },
+      { q: "Ücretsiz mi? Lisansı ne?", a: "Site kodu MIT'tir. Örnek model «Haru», Live2D Inc.'in ücretsiz materyalidir ve Live2D koşullarına tabidir; ticari kullanımdan önce koşulları incele." },
+    ],
+    footerCredit: '💗 ile yapıldı · Live2D modeli «Haru» © Live2D Inc. (ücretsiz materyal) · kod',
+    footerLicense: "MIT",
+    konami: "Sırrı buldun! 💕 Gökkuşağı modu!",
+  },
+
+  /* ============================ Português ============================ */
+  pt: {
+    title: "Haru — Sua esposa anime Live2D · Personagem 2D interativa",
+    description:
+      "Conheça a Haru, uma esposa anime com um modelo Live2D Cubism real. Ela segue o cursor, pisca, respira e muda de expressão. Um site de uma página rápido e otimizado para SEO, feito com Astro.",
+    nav: { profile: "Perfil", features: "Recursos", faq: "FAQ", language: "Idioma" },
+    eyebrow: "✦ Sua esposa anime Live2D",
+    name: "Haru",
+    nameSub: "Haru · Modelo Live2D Cubism",
+    typed: [
+      "um modelo Live2D real 🌸",
+      "eu sigo o seu cursor 👀",
+      "eu pisco e respiro 💗",
+      "clica em mim~ ✨",
+    ],
+    lede:
+      "Sou um modelo <strong>Live2D Cubism</strong> real. Sigo o seu cursor, pisco, respiro e mudo de expressão. 💗 Clique para uma animação, ou use os botões abaixo para mudar meu humor~",
+    moods: moods([
+      { label: "😊 Feliz", line: "Eba! Que bom que você veio~ 😊" },
+      { label: "😳 Tímida", line: "E-ei?! Não olha assim pra mim… 😳" },
+      { label: "😴 Com sono", line: "Mmm… mais cinco minutinhos… 😴" },
+      { label: "✨ Animada", line: "Vamos fazer algo divertido hoje!! ✨🚀" },
+      { label: "💗 Amor", line: "Eu te amo, para todo o sempre~ 💗" },
+    ]),
+    scrollHint: "⌄ Saiba mais",
+    loader: "Chamando a Haru…",
+    loadError: "Não foi possível carregar o modelo 😢",
+    greetings: [
+      "Bem-vindo de volta~ ♡", "Senti a sua falta! 💗", "Hehe, isso faz cócegas! 😳",
+      "Você consegue! 💪", "Vamos passar um tempo juntos~ ✨", "Você já comeu hoje? 🍙",
+    ],
+    about: { kicker: "01 — Perfil", h: "Sobre a Haru", p: "Uma personagem 2D com vida graças ao Live2D, só para você." },
+    profileTitle: "Ficha da personagem",
+    specs: [
+      { k: "Nome", v: "Haru" },
+      { k: "Modelo", v: "Live2D Cubism 4" },
+      { k: "Personalidade", v: "Gentil e alegre ☺" },
+      { k: "Gosta de", v: "Matcha, madrugadas, você" },
+      { k: "Expressões", v: "8 no total" },
+      { k: "Animações", v: "Idle e toque" },
+    ],
+    bioLead: "«Bem-vindo de volta. Bom trabalho hoje também.»",
+    bio: [
+      "A Haru é uma personagem anime interativa desenhada como um modelo <strong>Live2D Cubism 4</strong> real. Não é uma imagem estática: é um rig em tempo real (moc3) que segue o seu cursor, pisca com naturalidade e cujo cabelo balança com física.",
+      "Esta página é um modelo de código aberto. Faça um fork, mude o nome e as falas, troque pelo modelo Live2D que quiser e terá o seu próprio site de «esposa 2D».",
+    ],
+    featuresHead: { kicker: "02 — Recursos", h: "Recursos", p: "Rápida, otimizada para SEO e fofa — tudo ao mesmo tempo." },
+    features: features([
+      { t: "Segue o seu cursor", d: "Cabeça, olhos e corpo acompanham o ponteiro com naturalidade — como se olhasse mesmo para você." },
+      { t: "Piscar, respirar, física do cabelo", d: "Animações automáticas embutidas no modelo Live2D a mantêm viva o tempo todo." },
+      { t: "Rápida e com bom SEO", d: "O Astro pré-renderiza HTML estático; o pesado runtime WebGL só carrega quando o canvas entra em cena." },
+      { t: "Tema claro / escuro", d: "Alterne entre «Sakura» e «Noite». Sua escolha é salva." },
+      { t: "7 idiomas", d: "Japonês, inglês, espanhol, alemão, turco, português e chinês." },
+      { t: "Responsiva e acessível", d: "Do celular às telas ultrawide, e respeita prefers-reduced-motion." },
+    ]),
+    faqHead: { kicker: "03 — FAQ", h: "Perguntas frequentes", p: "Sobre Live2D, desempenho e licença." },
+    faqs: [
+      { q: "A Haru é um modelo Live2D real?", a: "Sim. É um modelo Live2D Cubism 4 real (moc3, texturas, animações, expressões) renderizado com pixi-live2d-display e PixiJS — um rig autêntico, não uma imitação em CSS." },
+      { q: "Por que é rápida e boa para SEO?", a: "A página é pré-renderizada em HTML estático pelo Astro, com texto real, metadados e dados estruturados. O pesado runtime Live2D é carregado sob demanda apenas quando o canvas aparece, então o primeiro render é rápido e as Core Web Vitals ficam saudáveis." },
+      { q: "Posso trocar de personagem?", a: "Sim. Coloque qualquer modelo Cubism 2/4 em public/assets/live2d/ e aponte o MODEL_URL no script para o .model3.json dele." },
+      { q: "É gratuito? Qual a licença?", a: "O código do site é MIT. O modelo de amostra «Haru» é material gratuito da Live2D Inc. e segue os termos da Live2D — revise-os antes de uso comercial." },
+    ],
+    footerCredit: 'Feito com 💗 · Modelo Live2D «Haru» © Live2D Inc. (material gratuito) · o código é',
+    footerLicense: "MIT",
+    konami: "Você achou o segredo! 💕 Modo arco-íris!",
+  },
+
+  /* ============================ 中文 ============================ */
+  zh: {
+    title: "Haru（小春）— 你的 Live2D 动漫老婆 · 交互式 2D 角色",
+    description:
+      "认识 Haru，一位由真实 Live2D Cubism 模型驱动的动漫老婆。她会跟随你的光标、眨眼、呼吸并变换表情。使用 Astro 打造的高速、利于 SEO 的单页网站。",
+    nav: { profile: "档案", features: "特点", faq: "常见问题", language: "语言" },
+    eyebrow: "✦ 你的 Live2D 动漫老婆",
+    name: "Haru",
+    nameSub: "Haru · Live2D Cubism 模型",
+    typed: [
+      "我是真正的 Live2D 模型 🌸",
+      "我会跟随你的光标 👀",
+      "我会眨眼也会呼吸 💗",
+      "点我一下吧~ ✨",
+    ],
+    lede:
+      "我是真正的 <strong>Live2D Cubism</strong> 模型。我会跟随你的光标、眨眼、呼吸并变换表情。💗 点击我播放动作，或用下面的按钮切换我的心情~",
+    moods: moods([
+      { label: "😊 开心", line: "耶！你来了我好开心~ 😊" },
+      { label: "😳 害羞", line: "诶诶？！别那样看着我啦… 😳" },
+      { label: "😴 困倦", line: "唔…再睡五分钟… 😴" },
+      { label: "✨ 兴奋", line: "今天一起做点有趣的事吧！！ ✨🚀" },
+      { label: "💗 喜欢", line: "我会永远永远喜欢你~ 💗" },
+    ]),
+    scrollHint: "⌄ 了解更多",
+    loader: "正在呼唤 Haru…",
+    loadError: "模型加载失败 😢",
+    greetings: [
+      "欢迎回家~ ♡", "我好想你！ 💗", "呵呵，好痒！ 😳",
+      "你一定可以的！ 💪", "一起度过时光吧~ ✨", "今天吃饭了吗？ 🍙",
+    ],
+    about: { kicker: "01 — 档案", h: "关于 Haru", p: "由 Live2D 赋予生命、专属于你的 2D 角色。" },
+    profileTitle: "角色设定",
+    specs: [
+      { k: "名字", v: "Haru（小春）" },
+      { k: "模型", v: "Live2D Cubism 4" },
+      { k: "性格", v: "温柔又活泼 ☺" },
+      { k: "喜欢", v: "抹茶、熬夜、你" },
+      { k: "表情", v: "共 8 种" },
+      { k: "动作", v: "待机与点触" },
+    ],
+    bioLead: "「欢迎回家。今天也辛苦了。」",
+    bio: [
+      "Haru 是一位以真实 <strong>Live2D Cubism 4</strong> 模型绘制的交互式动漫角色。不是静态图片，而是实时骨骼（moc3）：她会用眼睛追随你的光标、自然眨眼，头发还会带物理地摆动。",
+      "本页面是开源模板。Fork 它、改名字和台词、换成你喜欢的 Live2D 模型，就能拥有专属于你的「2D 老婆」网站。",
+    ],
+    featuresHead: { kicker: "02 — 特点", h: "特点", p: "又快、又利于 SEO、又可爱，全都要。" },
+    features: features([
+      { t: "跟随你的光标", d: "头部、眼睛和身体自然追随指针——就像她真的在看着你。" },
+      { t: "眨眼、呼吸、头发物理", d: "内建于 Live2D 模型的自动动画让她时刻鲜活。" },
+      { t: "高速且利于 SEO", d: "Astro 预渲染静态 HTML；沉重的 WebGL 运行时仅在画布进入视图后才懒加载。" },
+      { t: "浅色 / 深色主题", d: "在「樱花」与「夜晚」之间切换，选择会被保存。" },
+      { t: "7 种语言", d: "日语、英语、西班牙语、德语、土耳其语、葡萄牙语和中文。" },
+      { t: "响应式且无障碍", d: "从手机到超宽屏幕，并尊重 prefers-reduced-motion。" },
+    ]),
+    faqHead: { kicker: "03 — 常见问题", h: "常见问题", p: "关于 Live2D、性能与授权。" },
+    faqs: [
+      { q: "Haru 是真正的 Live2D 模型吗？", a: "是的。她是用 pixi-live2d-display 和 PixiJS 渲染的真实 Live2D Cubism 4 模型（moc3、贴图、动作、表情）——是真正的骨骼，而非 CSS 仿制。" },
+      { q: "为什么又快又利于 SEO？", a: "页面由 Astro 预渲染为包含真实文本、元数据和结构化数据的静态 HTML。沉重的 Live2D 运行时仅在画布进入视图时才懒加载，因此首屏渲染很快，Core Web Vitals 保持健康。" },
+      { q: "可以更换成其他角色吗？", a: "可以。把任意 Cubism 2/4 模型放进 public/assets/live2d/，并将脚本中的 MODEL_URL 指向它的 .model3.json 即可。" },
+      { q: "是免费的吗？授权如何？", a: "网站代码采用 MIT。示例模型「Haru」是 Live2D Inc. 的免费素材，遵循 Live2D 条款——商用前请务必查阅。" },
+    ],
+    footerCredit: '用 💗 制作 · Live2D 模型「Haru」© Live2D Inc.（免费素材）· 代码采用',
+    footerLicense: "MIT",
+    konami: "你发现了秘密！ 💕 彩虹模式！",
+  },
+};

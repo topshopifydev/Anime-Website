@@ -1,0 +1,20 @@
+{
+  "name": "ハル — Live2D アニメの奥さん",
+  "short_name": "ハル",
+  "description": "本物の Live2D Cubism モデルで動くインタラクティブなアニメの奥さん「ハル」。高速・高SEO・Astro製。",
+  "lang": "ja",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff5f9",
+  "theme_color": "#ff8fb1",
+  "categories": ["entertainment", "graphics"],
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

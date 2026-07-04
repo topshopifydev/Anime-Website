@@ -1,0 +1,5 @@
+# https://haru-live2d.example.com  (change to your real domain)
+User-agent: *
+Allow: /
+
+Sitemap: https://haru-live2d.example.com/sitemap-index.xml

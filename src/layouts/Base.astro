@@ -1,0 +1,84 @@
+---
+import { LOCALES, HREFLANG, OG_LOCALE, DEFAULT_LOCALE, localePath } from "../i18n/config.js";
+
+export interface Props {
+  locale: string;
+  title: string;
+  description: string;
+  image?: string;
+}
+const { locale, title, description, image = "/og.png" } = Astro.props;
+
+const site = Astro.site;
+const canonical = new URL(localePath(locale), site).href;
+const ogImage = new URL(image, site).href;
+const siteName = "Haru — Live2D Anime";
+---
+<!doctype html>
+<html lang={HREFLANG[locale]} data-theme="sakura">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Primary SEO -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#ff8fb1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#140b1e" media="(prefers-color-scheme: dark)" />
+
+    <!-- hreflang alternates (one crawlable URL per language) -->
+    {LOCALES.map((l) => (
+      <link rel="alternate" hreflang={HREFLANG[l]} href={new URL(localePath(l), site).href} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={new URL(localePath(DEFAULT_LOCALE), site).href} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={OG_LOCALE[locale]} />
+    {LOCALES.filter((l) => l !== locale).map((l) => (
+      <meta property="og:locale:alternate" content={OG_LOCALE[l]} />
+    ))}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Haru — a Live2D anime character" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Icons / PWA -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <!-- Warm the model manifest fetch -->
+    <link rel="preload" href="/assets/live2d/haru/haru_greeter_t03.model3.json" as="fetch" crossorigin="anonymous" />
+
+    <!-- No-flash theme (tiny, must run before paint) -->
+    <script is:inline>
+      (() => {
+        try {
+          const t = localStorage.getItem("waifu-theme");
+          if (t) document.documentElement.dataset.theme = t;
+        } catch (e) {}
+      })();
+    </script>
+
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  @import "../styles/global.css";
+</style>
