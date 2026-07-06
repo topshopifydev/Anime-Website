@@ -177,9 +177,7 @@ If you build something with this, I'd love to see it — open an issue or mentio
 ---
 
 <div align="center">
-
 **Enjoyed it? Drop a ⭐ — it means a lot and helps others discover the project.**
 
 Made with 💗 & Astro by [Sid Lukkassen](https://github.com/topshopifydev) · *おかえりなさい〜* 🌸
-
 </div>
