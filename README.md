@@ -8,13 +8,13 @@ A **high-performance, SEO-optimized, multi-language** single-page site featuring
 
 <br />
 
-[![Live Demo](https://img.shields.io/badge/▶_Live_Demo-ff6fa5?style=for-the-badge)](https://topshopifydev.github.io/wife-2d-anime/)
-[![Star this repo](https://img.shields.io/badge/⭐_Star_this_repo-1f2328?style=for-the-badge&logo=github)](https://github.com/topshopifydev/wife-2d-anime)
+[![Live Demo](https://img.shields.io/badge/▶_Live_Demo-ff6fa5?style=for-the-badge)](https://anime-website-taupe-five.vercel.app/)
+[![Star this repo](https://img.shields.io/badge/⭐_Star_this_repo-1f2328?style=for-the-badge&logo=github)](https://github.com/topshopifydev/anime-website)
 
 <br />
 
-[![GitHub stars](https://img.shields.io/github/stars/topshopifydev/wife-2d-anime?style=social)](https://github.com/topshopifydev/wife-2d-anime/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/topshopifydev/wife-2d-anime?style=social)](https://github.com/topshopifydev/wife-2d-anime/network/members)
+[![GitHub stars](https://img.shields.io/github/stars/topshopifydev/anime-website?style=social)](https://github.com/topshopifydev/anime-website/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/topshopifydev/anime-website?style=social)](https://github.com/topshopifydev/anime-website/network/members)
 [![Follow @topshopifydev](https://img.shields.io/github/followers/topshopifydev?label=Follow&style=social)](https://github.com/topshopifydev)
 
 <br />
@@ -40,7 +40,7 @@ The engineering challenge — and what makes this repo worth studying — is tha
 
 ## 🎬 Live demo & preview
 
-👉 **[topshopifydev.github.io/wife-2d-anime](https://topshopifydev.github.io/wife-2d-anime/)**
+👉 **[Click Here](https://anime-website-taupe-five.vercel.app/)**
 
 <div align="center">
 <em>Move your mouse — Haru follows you. Click her for a motion. Try the mood buttons and the 🌐 language menu.</em>
@@ -98,8 +98,8 @@ A globe menu switches languages with plain links (works without JS). All strings
 ## 🚀 Quick start
 
 ```bash
-git clone https://github.com/topshopifydev/wife-2d-anime.git
-cd wife-2d-anime
+git clone https://github.com/topshopifydev/anime-website.git
+cd anime-website
 npm install
 
 npm run dev       # dev server  → http://localhost:4321
@@ -118,7 +118,7 @@ node scripts/gen-assets.mjs
 ## 📁 Project structure
 
 ```
-wife-2d-anime/
+anime-website/
 ├── astro.config.mjs           # site URL, i18n, sitemap, CSS inlining
 ├── src/
 │   ├── layouts/Base.astro     # SEO <head>: meta, OG, hreflang, JSON-LD, theme
@@ -152,7 +152,7 @@ wife-2d-anime/
 **GitHub Pages** (great for a portfolio piece):
 
 1. `npm run build`, then publish `dist/` with `actions/deploy-pages`.
-2. For a project page at `topshopifydev.github.io/wife-2d-anime/`, set `base: '/wife-2d-anime/'` in `astro.config.mjs` **or** deploy from a repo named `topshopifydev.github.io` to serve it at the root (simplest — the absolute asset paths just work).
+2. For a project page at `topshopifydev.github.io/anime-website`, set `base: '/anime-website/'` in `astro.config.mjs` **or** deploy from a repo named `topshopifydev.github.io` to serve it at the root (simplest — the absolute asset paths just work).
 
 **Vercel / Netlify / Cloudflare Pages** — zero config: build `npm run build`, output `dist`. (Astro is auto-detected.)
 
