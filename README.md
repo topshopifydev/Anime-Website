@@ -42,6 +42,8 @@ The engineering challenge — and what makes this repo worth studying — is tha
 
 👉 **[Click Here](https://anime-website-taupe-five.vercel.app/)**
 
+<img width="900" height="374" alt="screen-capture (1)" src="https://github.com/user-attachments/assets/3e7e2c72-aeb7-470f-bf9e-b964bb82dbba" />
+
 <div align="center">
 <em>Move your mouse — Haru follows you. Click her for a motion. Try the mood buttons and the 🌐 language menu.</em>
 </div>
